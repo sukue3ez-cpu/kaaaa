@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz Bahasa Indonesia - Pilihan Ganda</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f5f9ff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    #quiz-container {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      padding: 30px;
+      box-sizing: border-box;
+    }
+    h1 {
+      text-align: center;
+      color: #003366;
+      margin-bottom: 24px;
+    }
+    .question-number {
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    .question-text {
+      font-weight: 700;
+      font-size: 1.1em;
+      margin-bottom: 20px;
+      color: #222;
+      white-space: pre-line;
+    }
+    .choices {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    .choices li {
+      margin-bottom: 12px;
+    }
+    button.choice-btn {
+      display: block;
+      width: 100%;
+      background: #e9f1ff;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 1em;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #003366;
+      font-weight: 600;
+    }
+    button.choice-btn:hover:not(:disabled) {
+      background: #c8ddff;
+      border-color: #2a7ae2;
+    }
+    button.choice-btn.correct {
+      background-color: #4caf50;
+      border-color: #2e7d32;
+      color: white;
+    }
+    button.choice-btn.wrong {
+      background-color: #f44336;
+      border-color: #b71c1c;
+      color: white;
+    }
+    button.choice-btn:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+    #next-btn {
+      margin-top: 25px;
+      float: right;
+      background: #2a7ae2;
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      user-select: none;
+    }
+    #next-btn:disabled {
+      background: #9abdf9;
+      cursor: default;
+    }
+    #score-container {
+      text-align: center;
+      padding: 40px 20px;
+      color: #003366;
+    }
+    #score-container h2 {
+      font-size: 2.4em;
+      margin-bottom: 20px;
+    }
+    #score-container button {
+      background: #2a7ae2;
+      color: white;
+      border: none;
+      padding: 16px 45px;
+      border-radius: 8px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #score-container button:hover {
+      background: #1d52b0;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="quiz-container">
+    <h1>Quiz Bahasa Indonesia - Pilihan Ganda</h1>
+    <div id="quiz"></div>
+    <button id="next-btn" disabled>Selanjutnya</button>
+  </div>
+
+<script>
+  const questions = [
+    {
+      number: 1,
+      question: `Bacalah teks berikut!\n“Pantai itu memiliki pasir putih yang lembut. Airnya jernih kebiruan dan ombaknya tenang. Banyak wisatawan datang untuk menikmati keindahannya.”\nGagasan pokok teks tersebut adalah…`,
+      choices: ['Ombak pantai', 'Wisatawan pantai', 'Keindahan pantai', 'Pasir putih'],
+      answer: 'Keindahan pantai'
+    },
+    {
+      number: 2,
+      question: `“Berakit-rakit ke hulu, berenang-renang ke tepian…”\nMakna pesan pantun tersebut adalah…`,
+      choices: ['Hidup santai', 'Bersenang-senang dahulu', 'Bersusah dahulu, bersenang kemudian', 'Tidak perlu usaha'],
+      answer: 'Bersusah dahulu, bersenang kemudian'
+    },
+    {
+      number: 3,
+      question: `Tokoh yang selalu menolong temannya disebut…`,
+      choices: ['Pemarah', 'Penakut', 'Baik hati', 'Sombong'],
+      answer: 'Baik hati'
+    },
+    {
+      number: 4,
+      question: `Urutan struktur teks prosedur yang benar adalah…`,
+      choices: ['Penutup–langkah–tujuan', 'Tujuan–langkah-langkah–penutup', 'Langkah–tujuan–penutup', 'Penutup–tujuan–langkah'],
+      answer: 'Tujuan–langkah-langkah–penutup'
+    },
+    {
+      number: 5,
+      question: `Bagian awal teks berita berisi…`,
+      choices: ['Penutup', 'Kesimpulan', 'Informasi utama (5W+1H)', 'Opini penulis'],
+      answer: 'Informasi utama (5W+1H)'
+    },
+    {
+      number: 6,
+      question: `Teks tanggapan berisi kelebihan buku bertujuan untuk…`,
+      choices: ['Menghina', 'Menilai secara objektif', 'Menjatuhkan', 'Mengarang'],
+      answer: 'Menilai secara objektif'
+    },
+    {
+      number: 7,
+      question: `Kritik dalam teks tanggapan harus bersifat…`,
+      choices: ['Kasar', 'Subjektif', 'Membangun', 'Menjatuhkan'],
+      answer: 'Membangun'
+    },
+    {
+      number: 8,
+      question: `Tujuan surat resmi adalah…`,
+      choices: ['Hiburan', 'Komunikasi formal', 'Cerita', 'Candaan'],
+      answer: 'Komunikasi formal'
+    },
+    {
+      number: 9,
+      question: `Kalimat utama biasanya terdapat di…`,
+      choices: ['Tengah', 'Awal atau akhir paragraf', 'Akhir saja', 'Tidak ada'],
+      answer: 'Awal atau akhir paragraf'
+    },
+    {
+      number: 10,
+      question: `Iklan bertujuan untuk…`,
+      choices: ['Memberi hiburan', 'Mengajak atau mempengaruhi', 'Bercerita', 'Menyindir'],
+      answer: 'Mengajak atau mempengaruhi'
+    },
+    {
+      number: 11,
+      question: `Kalimat poster harus…`,
+      choices: ['Panjang', 'Bertele-tele', 'Singkat, jelas, menarik', 'Rumit'],
+      answer: 'Singkat, jelas, menarik'
+    },
+    {
+      number: 12,
+      question: `Ciri artikel ilmiah populer adalah…`,
+      choices: ['Sulit dipahami', 'Menggunakan bahasa sederhana', 'Tanpa fakta', 'Tidak ilmiah'],
+      answer: 'Menggunakan bahasa sederhana'
+    },
+    {
+      number: 13,
+      question: `Bagian orientasi dalam ulasan berisi…`,
+      choices: ['Kritik', 'Penutup', 'Gambaran umum karya', 'Kesimpulan'],
+      answer: 'Gambaran umum karya'
+    },
+    {
+      number: 14,
+      question: `Makna puisi diperoleh dari…`,
+      choices: ['Judul saja', 'Kata-kata dan majas', 'Penulis', 'Pembaca saja'],
+      answer: 'Kata-kata dan majas'
+    },
+    {
+      number: 15,
+      question: `Unsur puisi meliputi…`,
+      choices: ['Tema dan amanat', 'Harga', 'Tokoh', 'Alur'],
+      answer: 'Tema dan amanat'
+    },
+    {
+      number: 16,
+      question: `Bagian pembuka pidato berisi…`,
+      choices: ['Salam dan sapaan', 'Isi', 'Penutup', 'Kritik'],
+      answer: 'Salam dan sapaan'
+    },
+    {
+      number: 17,
+      question: `Kata “ampera” termasuk…`,
+      choices: ['Kata baku', 'Kata serapan daerah', 'Kata asing', 'Kata tidak baku'],
+      answer: 'Kata serapan daerah'
+    },
+    {
+      number: 18,
+      question: `Sudut pandang teks deskripsi adalah…`,
+      choices: ['Imajinasi penulis', 'Cara penulis menggambarkan objek', 'Alur cerita', 'Tokoh'],
+      answer: 'Cara penulis menggambarkan objek'
+    },
+    {
+      number: 19,
+      question: `Infografik bertujuan untuk…`,
+      choices: ['Hiburan', 'Menyajikan informasi secara visual', 'Cerita', 'Puisi'],
+      answer: 'Menyajikan informasi secara visual'
+    },
+    {
+      number: 20,
+      question: `Contoh konjungsi adalah…`,
+      choices: ['Dan', 'Buku', 'Meja', 'Jalan'],
+      answer: 'Dan'
+    },
+    {
+      number: 21,
+      question: `Langkah dalam teks prosedur harus…`,
+      choices: ['Acak', 'Tidak jelas', 'Sistematis', 'Bebas'],
+      answer: 'Sistematis'
+    },
+    {
+      number: 22,
+      question: `Kata “internet” termasuk…`,
+      choices: ['Kata daerah', 'Kata asing', 'Kata baku', 'Kata lama'],
+      answer: 'Kata asing'
+    },
+    {
+      number: 23,
+      question: `Langkah-langkah dalam prosedur harus…`,
+      choices: ['Tidak urut', 'Acak', 'Jelas dan berurutan', 'Panjang'],
+      answer: 'Jelas dan berurutan'
+    },
+    {
+      number: 24,
+      question: `Isi teks prosedur adalah…`,
+      choices: ['Cerita', 'Langkah melakukan sesuatu', 'Puisi', 'Opini'],
+      answer: 'Langkah melakukan sesuatu'
+    },
+    {
+      number: 25,
+      question: `Teks rekon berisi…`,
+      choices: ['Imajinasi', 'Peristiwa nyata', 'Puisi', 'Drama'],
+      answer: 'Peristiwa nyata'
+    },
+    {
+      number: 26,
+      question: `Isi teks rekon adalah…`,
+      choices: ['Fakta masa lalu', 'Cerita khayal', 'Iklan', 'Puisi'],
+      answer: 'Fakta masa lalu'
+    },
+    {
+      number: 27,
+      question: `Fakta adalah…`,
+      choices: ['Pendapat', 'Khayalan', 'Kebenaran yang dapat dibuktikan', 'Dugaan'],
+      answer: 'Kebenaran yang dapat dibuktikan'
+    },
+    {
+      number: 28,
+      question: `Contoh kata serapan adalah…`,
+      choices: ['Buku', 'Televisi', 'Meja', 'Air'],
+      answer: 'Televisi'
+    },
+    {
+      number: 29,
+      question: `Teks eksplanasi menjelaskan tentang…`,
+      choices: ['Cerita', 'Proses terjadinya sesuatu', 'Puisi', 'Iklan'],
+      answer: 'Proses terjadinya sesuatu'
+    },
+    {
+      number: 30,
+      question: `Informasi utama teks adalah…`,
+      choices: ['Hiasan', 'Isi penting', 'Judul', 'Gambar'],
+      answer: 'Isi penting'
+    },
+    {
+      number: 31,
+      question: `Pesan dalam teks adalah…`,
+      choices: ['Hiasan', 'Makna yang ingin disampaikan', 'Judul', 'Gambar'],
+      answer: 'Makna yang ingin disampaikan'
+    },
+    {
+      number: 32,
+      question: `Struktur teks eksplanasi meliputi…`,
+      choices: ['Pembuka saja', 'Pernyataan umum–deretan penjelas–penutup', 'Isi saja', 'Penutup saja'],
+      answer: 'Pernyataan umum–deretan penjelas–penutup'
+    },
+    {
+      number: 33,
+      question: `Makna kata “lestari” adalah…`,
+      choices: ['Rusak', 'Tetap terjaga', 'Hilang', 'Hancur'],
+      answer: 'Tetap terjaga'
+    },
+    {
+      number: 34,
+      question: `Permasalahan teks adalah…`,
+      choices: ['Judul', 'Masalah yang dibahas', 'Penutup', 'Gambar'],
+      answer: 'Masalah yang dibahas'
+    },
+    {
+      number: 35,
+      question: `Laporan berisi…`,
+      choices: ['Imajinasi', 'Hasil pengamatan', 'Cerita', 'Puisi'],
+      answer: 'Hasil pengamatan'
+    },
+    {
+      number: 36,
+      question: `Poster harus…`,
+      choices: ['Rumit', 'Tidak jelas', 'Menarik dan informatif', 'Panjang'],
+      answer: 'Menarik dan informatif'
+    },
+    {
+      number: 37,
+      question: `Kesimpulan berisi…`,
+      choices: ['Pembuka', 'Ringkasan isi', 'Judul', 'Gambar'],
+      answer: 'Ringkasan isi'
+    },
+    {
+      number: 38,
+      question: `Contoh kalimat pengandaian adalah…`,
+      choices: ['Saya makan', 'Jika saya belajar, saya lulus', 'Saya tidur', 'Saya pergi'],
+      answer: 'Jika saya belajar, saya lulus'
+    },
+    {
+      number: 39,
+      question: `Makna lagu diperoleh dari…`,
+      choices: ['Irama saja', 'Lirik', 'Penyanyi', 'Musik'],
+      answer: 'Lirik'
+    },
+    {
+      number: 40,
+      question: `Pesan teks argumentasi adalah…`,
+      choices: ['Ajakan berdasarkan alasan', 'Cerita', 'Puisi', 'Hiburan'],
+      answer: 'Ajakan berdasarkan alasan'
+    }
+  ];
+
+  let currentQuestionIndex = 0;
+  let score = 0;
+
+  const quizEl = document.getElementById('quiz');
+  const nextBtn = document.getElementById('next-btn');
+
+  function renderQuestion() {
+    const q = questions[currentQuestionIndex];
+    let choicesHTML = '<ul class="choices">';
+    q.choices.forEach(choice => {
+      choicesHTML += `<li><button class="choice-btn">${choice}</button></li>`;
+    });
+    choicesHTML += '</ul>';
+
+    quizEl.innerHTML = `
+      <div class="question-number">Soal ${q.number} dari ${questions.length}</div>
+      <div class="question-text">${q.question.replace(/\n/g, '<br>')}</div>
+      ${choicesHTML}
+    `;
+
+    nextBtn.disabled = true;
+
+    const btns = document.querySelectorAll('.choice-btn');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!nextBtn.disabled) return; // Cegah klik ulang
+        checkAnswer(btn);
+      });
+    });
+  }
+
+  function checkAnswer(selectedBtn) {
+    const q = questions[currentQuestionIndex];
+    const btns = document.querySelectorAll('.choice-btn');
+    btns.forEach(btn => btn.disabled = true);
+
+    if (selectedBtn.textContent === q.answer) {
+      selectedBtn.classList.add('correct');
+      score++;
+    } else {
+      selectedBtn.classList.add('wrong');
+      btns.forEach(btn => {
+        if (btn.textContent === q.answer) {
+          btn.classList.add('correct');
+        }
+      });
+    }
+    nextBtn.disabled = false;
+  }
+
+  function showScore() {
+    quizEl.innerHTML = `
+      <div id="score-container">
+        <h2>Skor Anda: ${score} / ${questions.length}</h2>
+        <button id="restart-btn">Ulangi Quiz</button>
+      </div>
+    `;
+    nextBtn.style.display = 'none';
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      currentQuestionIndex = 0;
+      score = 0;
+      nextBtn.style.display = 'inline-block';
+      nextBtn.disabled = true;
+      renderQuestion();
+    });
+  }
+
+  nextBtn.addEventListener('click', () => {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < questions.length) {
+      renderQuestion();
+    } else {
+      showScore();
+    }
+  });
+
+  // Mulai quiz
+  renderQuestion();
+
+</script>
+
+</body>
+</html>
